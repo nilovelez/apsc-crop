@@ -9,24 +9,28 @@
  * Text Domain: apsc-crop
  * Domain Path: /languages
  * License: GPL v2 or later
+ *
+ * @package apsc-crop
  */
 
-if (!defined('ABSPATH')) {
-    exit; // Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) {
+	exit; // Exit if accessed directly.
 }
 
-// Define plugin constants
-define('APSC_CROP_VERSION', '1.3');
-define('APSC_CROP_PLUGIN_FILE', __FILE__);
-define('APSC_CROP_PLUGIN_DIR', plugin_dir_path(__FILE__));
-define('APSC_CROP_PLUGIN_URL', plugin_dir_url(__FILE__));
+// Define plugin constants.
+define( 'APSC_CROP_VERSION', '1.3' );
+define( 'APSC_CROP_PLUGIN_FILE', __FILE__ );
+define( 'APSC_CROP_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+define( 'APSC_CROP_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
-// Include required files
+// Include required files.
 require_once APSC_CROP_PLUGIN_DIR . 'includes/class-apsc-crop.php';
 
-// Initialize the plugin
+/**
+ * Initialize the plugin
+ */
 function apsc_crop_init() {
-    $plugin = new APSC_CROP();
-    $plugin->init();
+	$plugin = new APSC_CROP();
+	$plugin->init();
 }
-add_action('plugins_loaded', 'apsc_crop_init'); 
+add_action( 'plugins_loaded', 'apsc_crop_init' );
