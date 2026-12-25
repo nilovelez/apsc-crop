@@ -1,18 +1,15 @@
 # Status
 
-Version 1.3 is published on WordPress.org and works on WordPress 7.2: the shortcode and the block were tested with a block theme and a classic theme. A review of the code found issues to fix in a maintenance release. The fixes have not been started: they are waiting for Nilo's approval.
+Version 1.3.1 is finished in this repository and passes the WordPress Coding Standards and Plugin Check. It is not published yet: WordPress.org still has 1.3. Next step, when Nilo approves it: tag 1.3.1 and upload it to the WordPress.org SVN.
 
-Findings, most important first:
+Left for later, not decided:
 
-- Only the first calculator on a page works, because the script looks up elements by fixed IDs.
-- The 2/3" sensor uses a 4.50x crop factor; the usual value is about 3.93x.
-- `Tested up to` in `readme.txt` is 6.8, which Plugin Check reports as an error on WordPress 7.2.
-- The block uses API version 1, deprecated since WordPress 6.9.
-- The plugin name differs between `readme.txt` and the plugin header.
-- The code does not follow the WordPress Coding Standards; most of it can be fixed automatically.
+- `languages/` is not needed, because WordPress.org serves the language packs. Its files still have the old 2/3" string.
+- The icons in `assets/` are twice the size their names say.
 
 ## Log
 
 Newest entries first. One per work session, brief.
 
+- 2026-12-25: prepared version 1.3.1 (several calculators on a page, 2/3" crop factor, aperture step, block API version 3, coding standards) and added the development tooling. Publishing it is pending.
 - 2026-12-25: guppy/STATUS.md created. Reviewed version 1.3; the fixes are pending approval.
