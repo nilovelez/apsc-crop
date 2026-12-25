@@ -50,10 +50,6 @@ class APSC_CROP {
 	 * Register Gutenberg blocks
 	 */
 	public function register_blocks() {
-		if ( ! function_exists( 'register_block_type' ) ) {
-			return;
-		}
-
 		register_block_type(
 			'apsc-crop/calculator',
 			array(

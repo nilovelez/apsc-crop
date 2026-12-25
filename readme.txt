@@ -3,7 +3,7 @@ Contributors: nilovelez
 Author: Nilo Vélez
 Author URI: https://www.nilovelez.com/
 Tags: photography, calculator, crop factor, focal length, aperture
-Requires at least: 5.0
+Requires at least: 6.3
 Tested up to: 7.2
 Requires PHP: 8.2
 Stable tag: 1.3.1
@@ -50,7 +50,7 @@ APS-C Crop calculator is a lightweight WordPress plugin that helps photographers
 * The aperture field accepts values such as f/0.95
 * Updated the block to version 3 of the block API
 * Tested up to WordPress 7.2
-* Requires PHP 8.2 or later
+* Requires WordPress 6.3 and PHP 8.2 or later
 
 = 1.3 =
 * Added Gutenberg block support
@@ -76,7 +76,7 @@ APS-C Crop calculator is a lightweight WordPress plugin that helps photographers
 == Upgrade Notice ==
 
 = 1.3.1 =
-Fixes pages with several calculators and the crop factor of 2/3" sensors. Requires PHP 8.2 or later.
+Fixes pages with several calculators and the crop factor of 2/3" sensors. Requires WordPress 6.3 and PHP 8.2 or later.
 
 = 1.3 =
 This version adds Gutenberg block support and improves JavaScript translations. 
