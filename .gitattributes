@@ -1,5 +1,22 @@
+# Normalize line endings to LF in the repository and the working tree.
+* text=auto eol=lf
+
+# Binary files.
+*.png binary
+*.ai  binary
+*.mo  binary
+
 # Development files, excluded from `git archive` (the release zip).
 /.gitattributes  export-ignore
+/.gitignore      export-ignore
+/.claude         export-ignore
 /.github         export-ignore
 /CLAUDE.md       export-ignore
+/blueprint.json  export-ignore
+/composer.json   export-ignore
+/composer.lock   export-ignore
 /guppy           export-ignore
+/phpcs.xml.dist  export-ignore
+
+# WordPress.org images, uploaded separately to the SVN assets folder.
+/assets          export-ignore

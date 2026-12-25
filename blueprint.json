@@ -1,0 +1,36 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "APS-C Crop Calculator - development site",
+		"author": "nilovelez",
+		"description": "Development site for APS-C Crop Calculator. The plugin itself is mounted (Playground) or linked (Studio) from the repository, not installed by this blueprint."
+	},
+	"landingPage": "/?pagename=calculator-shortcode",
+	"preferredVersions": {
+		"php": "8.3",
+		"wp": "latest"
+	},
+	"steps": [
+		{
+			"step": "login"
+		},
+		{
+			"step": "defineWpConfigConsts",
+			"method": "rewrite-wp-config",
+			"consts": {
+				"WP_DEBUG": true,
+				"WP_DEBUG_LOG": true,
+				"WP_DEBUG_DISPLAY": false,
+				"SCRIPT_DEBUG": true
+			}
+		},
+		{
+			"step": "runPHP",
+			"code": "<?php require '/wordpress/wp-load.php'; $pages = array( 'Calculator shortcode' => '[apsc_crop_calculator]', 'Calculator block' => '<!-- wp:apsc-crop/calculator /-->', 'Two calculators' => '[apsc_crop_calculator] <!-- wp:apsc-crop/calculator /-->', 'No calculator' => '<p>This page has no calculator.</p>' ); foreach ( $pages as $title => $content ) { wp_insert_post( array( 'post_type' => 'page', 'post_status' => 'publish', 'post_title' => $title, 'post_name' => sanitize_title( $title ), 'post_content' => $content ) ); }"
+		},
+		{
+			"step": "activatePlugin",
+			"pluginPath": "apsc-crop/apsc-crop.php"
+		}
+	]
+}
