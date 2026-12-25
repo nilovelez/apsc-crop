@@ -4,6 +4,7 @@
  * Plugin URI: https://github.com/nilovelez/apsc-crop
  * Description: A simple calculator to convert focal length and aperture values based on different crop factors.
  * Version: 1.3.1
+ * Requires PHP: 8.2
  * Author: Nilo Vélez
  * Author URI: https://nilovelez.com
  * Text Domain: apsc-crop

@@ -36,6 +36,7 @@ This plugin adds a simple calculator to convert focal length and aperture values
 * The aperture field accepts values such as f/0.95
 * Updated the block to version 3 of the block API
 * Tested up to WordPress 7.2
+* Requires PHP 8.2 or later
 
 ### 1.3
 * Added Gutenberg block support
