@@ -1,0 +1,5 @@
+# Development files, excluded from `git archive` (the release zip).
+/.gitattributes  export-ignore
+/.github         export-ignore
+/CLAUDE.md       export-ignore
+/guppy           export-ignore
