@@ -10,6 +10,13 @@
  */
 class APSC_CROP {
 	/**
+	 * Number of calculators rendered on the page
+	 *
+	 * @var int
+	 */
+	private $calculator_count = 0;
+
+	/**
 	 * Initialize the plugin
 	 */
 	public function init() {
@@ -50,6 +57,7 @@ class APSC_CROP {
 		register_block_type(
 			'apsc-crop/calculator',
 			array(
+				'api_version'     => 3,
 				'title'           => __( 'Crop Factor Calculator', 'apsc-crop' ),
 				'description'     => __( 'A calculator to convert focal length and aperture values based on different crop factors.', 'apsc-crop' ),
 				'category'        => 'widgets',
@@ -106,8 +114,8 @@ class APSC_CROP {
 				'value' => 4.55,
 			),
 			'two-thirds'  => array(
-				'name'  => esc_html__( '2/3" (4.50x crop)', 'apsc-crop' ),
-				'value' => 4.50,
+				'name'  => esc_html__( '2/3" (3.93x crop)', 'apsc-crop' ),
+				'value' => 3.93,
 			),
 			'one-inch'    => array(
 				'name'  => esc_html__( '1" (2.70x crop)', 'apsc-crop' ),
@@ -139,23 +147,27 @@ class APSC_CROP {
 			),
 		);
 
+		// The first calculator keeps the plain IDs; the next ones get a numeric suffix, so IDs are unique.
+		++$this->calculator_count;
+		$id_suffix = $this->calculator_count > 1 ? '_' . $this->calculator_count : '';
+
 		ob_start();
 		?>
 		<div class="apsc_crop_calculator">
 			<div class="apsc_crop_form">
 				<div class="apsc_crop_field">
-					<label for="apsc_crop_focal_length"><?php esc_html_e( 'Focal Length (mm):', 'apsc-crop' ); ?></label>
-					<input type="number" id="apsc_crop_focal_length" name="focal_length" min="1" step="0.1" required>
+					<label for="apsc_crop_focal_length<?php echo esc_attr( $id_suffix ); ?>"><?php esc_html_e( 'Focal Length (mm):', 'apsc-crop' ); ?></label>
+					<input type="number" id="apsc_crop_focal_length<?php echo esc_attr( $id_suffix ); ?>" name="focal_length" min="1" step="0.1" required>
 				</div>
 
 				<div class="apsc_crop_field">
-					<label for="apsc_crop_aperture"><?php esc_html_e( 'Aperture (f/):', 'apsc-crop' ); ?></label>
-					<input type="number" id="apsc_crop_aperture" name="aperture" min="0.7" step="0.1" required>
+					<label for="apsc_crop_aperture<?php echo esc_attr( $id_suffix ); ?>"><?php esc_html_e( 'Aperture (f/):', 'apsc-crop' ); ?></label>
+					<input type="number" id="apsc_crop_aperture<?php echo esc_attr( $id_suffix ); ?>" name="aperture" min="0.7" step="0.05" required>
 				</div>
 
 				<div class="apsc_crop_field">
-					<label for="apsc_crop_crop_factor"><?php esc_html_e( 'Crop Factor:', 'apsc-crop' ); ?></label>
-					<select id="apsc_crop_crop_factor" name="crop_factor" required>
+					<label for="apsc_crop_crop_factor<?php echo esc_attr( $id_suffix ); ?>"><?php esc_html_e( 'Crop Factor:', 'apsc-crop' ); ?></label>
+					<select id="apsc_crop_crop_factor<?php echo esc_attr( $id_suffix ); ?>" name="crop_factor" required>
 						<?php foreach ( $crop_factors as $key => $factor ) : ?>
 							<option value="<?php echo esc_attr( $factor['value'] ); ?>" <?php selected( $key, 'aps-c' ); ?>>
 								<?php echo esc_html( $factor['name'] ); ?>
@@ -168,11 +180,11 @@ class APSC_CROP {
 					<h3><?php esc_html_e( 'Equivalent Values', 'apsc-crop' ); ?></h3>
 					<div class="apsc_crop_result_field">
 						<span class="apsc_crop_label"><?php esc_html_e( 'Equivalent Focal Length:', 'apsc-crop' ); ?></span>
-						<span id="apsc_crop_equivalent_focal_length" class="apsc_crop_value"></span>
+						<span id="apsc_crop_equivalent_focal_length<?php echo esc_attr( $id_suffix ); ?>" class="apsc_crop_value"></span>
 					</div>
 					<div class="apsc_crop_result_field">
 						<span class="apsc_crop_label"><?php esc_html_e( 'Equivalent Aperture:', 'apsc-crop' ); ?></span>
-						<span id="apsc_crop_equivalent_aperture" class="apsc_crop_value"></span>
+						<span id="apsc_crop_equivalent_aperture<?php echo esc_attr( $id_suffix ); ?>" class="apsc_crop_value"></span>
 					</div>
 				</div>
 

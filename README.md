@@ -30,6 +30,13 @@ This plugin adds a simple calculator to convert focal length and aperture values
 
 ## Changelog
 
+### 1.3.1
+* Fixed pages with several calculators: only the first one worked
+* Fixed the crop factor of 2/3" sensors (3.93x instead of 4.50x)
+* The aperture field accepts values such as f/0.95
+* Updated the block to version 3 of the block API
+* Tested up to WordPress 7.2
+
 ### 1.3
 * Added Gutenberg block support
 * Fixed JavaScript translations

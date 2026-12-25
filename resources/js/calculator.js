@@ -1,33 +1,36 @@
-document.addEventListener('DOMContentLoaded', function() {
-    const apsc_crop_focalLengthInput = document.getElementById('apsc_crop_focal_length');
-    const apsc_crop_apertureInput = document.getElementById('apsc_crop_aperture');
-    const apsc_crop_cropFactorSelect = document.getElementById('apsc_crop_crop_factor');
-    const apsc_crop_resultsDiv = document.querySelector('.apsc_crop_results');
-    const apsc_crop_equivalentFocalLength = document.getElementById('apsc_crop_equivalent_focal_length');
-    const apsc_crop_equivalentAperture = document.getElementById('apsc_crop_equivalent_aperture');
+document.addEventListener( 'DOMContentLoaded', function() {
+	function initCalculator( calculator ) {
+		const focalLengthInput = calculator.querySelector( '[name="focal_length"]' );
+		const apertureInput = calculator.querySelector( '[name="aperture"]' );
+		const cropFactorSelect = calculator.querySelector( '[name="crop_factor"]' );
+		const results = calculator.querySelector( '.apsc_crop_results' );
 
-    function apsc_crop_calculateEquivalents() {
-        const focalLength = parseFloat(apsc_crop_focalLengthInput.value);
-        const aperture = parseFloat(apsc_crop_apertureInput.value);
-        const cropFactor = parseFloat(apsc_crop_cropFactorSelect.value);
+		// These IDs have a numeric suffix from the second calculator on.
+		const equivalentFocalLength = calculator.querySelector( '[id^="apsc_crop_equivalent_focal_length"]' );
+		const equivalentAperture = calculator.querySelector( '[id^="apsc_crop_equivalent_aperture"]' );
 
-        if (focalLength && aperture && cropFactor) {
-            const equivalentFocal = focalLength * cropFactor;
-            const equivalentApertureValue = aperture * cropFactor;
+		function calculateEquivalents() {
+			const focalLength = parseFloat( focalLengthInput.value );
+			const aperture = parseFloat( apertureInput.value );
+			const cropFactor = parseFloat( cropFactorSelect.value );
 
-            apsc_crop_equivalentFocalLength.textContent = equivalentFocal.toFixed(1) + 'mm';
-            apsc_crop_equivalentAperture.textContent = 'f/' + equivalentApertureValue.toFixed(1);
-            apsc_crop_resultsDiv.style.display = 'block';
-        } else {
-            apsc_crop_resultsDiv.style.display = 'none';
-        }
-    }
+			if ( focalLength && aperture && cropFactor ) {
+				equivalentFocalLength.textContent = ( focalLength * cropFactor ).toFixed( 1 ) + 'mm';
+				equivalentAperture.textContent = 'f/' + ( aperture * cropFactor ).toFixed( 1 );
+				results.style.display = 'block';
+			} else {
+				results.style.display = 'none';
+			}
+		}
 
-    // Add event listeners for real-time calculation
-    apsc_crop_focalLengthInput.addEventListener('input', apsc_crop_calculateEquivalents);
-    apsc_crop_apertureInput.addEventListener('input', apsc_crop_calculateEquivalents);
-    apsc_crop_cropFactorSelect.addEventListener('change', apsc_crop_calculateEquivalents);
+		// Calculate in real time.
+		focalLengthInput.addEventListener( 'input', calculateEquivalents );
+		apertureInput.addEventListener( 'input', calculateEquivalents );
+		cropFactorSelect.addEventListener( 'change', calculateEquivalents );
 
-    // Initial calculation if values are pre-filled
-    apsc_crop_calculateEquivalents();
-}); 
+		// Initial calculation if values are pre-filled.
+		calculateEquivalents();
+	}
+
+	document.querySelectorAll( '.apsc_crop_calculator' ).forEach( initCalculator );
+} );
